@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  
+  --color-brand-beige: #F5F2ED;
+  --color-brand-taupe: #D9D1C7;
+  --color-brand-grey: #4A4540;
+  --color-brand-accent: #B8B0A8;
+  --color-brand-cream: #FAF9F6;
+  --color-brand-white: #FCFAF7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-cream text-brand-grey font-sans;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-brand-grey;
+  }
+}
+
+.glass-nav {
+  @apply sticky top-0 z-50 backdrop-blur-md bg-brand-white/80 border-b border-brand-taupe/20;
+}
+
+.product-card-shadow {
+  @apply transition-all duration-300;
+  box-shadow: 0 4px 20px -5px rgba(74, 69, 64, 0.05);
+}
+
+.product-card-shadow:hover {
+  @apply -translate-y-1 shadow-xl;
+  box-shadow: 0 20px 40px -10px rgba(74, 69, 64, 0.1);
+}
